@@ -47,3 +47,6 @@ javac -d out src/sams/model/*.java
 ## Contribution policy
 
 Each member should implement, understand, test, and commit their own assigned work using their own GitHub account. The course project guide prohibits submitting AI-generated code as the team's own work. Use this starter and the planning documents as learning and coordination materials, and follow the instructor's rules for permitted assistance.
+
+# Student-Academic-Management-System
+Java-based Student Academic Management System developed for CS 2010 Object-Oriented Programming, Section A.
