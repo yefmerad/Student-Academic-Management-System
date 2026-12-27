@@ -1,8 +1,11 @@
 package sams.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public abstract class Assessment {
+public abstract class Assessment implements Serializable{
+
+    private static final long serialVersionUID = 610935991044560763L;
 
     private String assessmentId;
     private String title;

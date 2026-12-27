@@ -1,8 +1,11 @@
 package sams.model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class AttendanceRecord {
+public class AttendanceRecord implements Serializable{
+
+    private static final long serialVersionUID = -930369810486703825L;
 
     private String attendanceId;
     private Student student;

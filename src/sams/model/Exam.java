@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 public class Exam extends Assessment{
 
+    private static final long serialVersionUID = -6164149034406838061L;
+
     private String examType;
     private int durationMinutes;
     private String examLocation;

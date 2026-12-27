@@ -1,6 +1,9 @@
 package sams.model;
 
 public class Instructor extends User {
+
+    private static final long serialVersionUID = 6259810216928489744L;
+
     private String email;
     private String phoneNumber;
     private String department;
