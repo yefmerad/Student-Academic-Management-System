@@ -1,6 +1,11 @@
 package sams.model;
 
-public class Course {
+import java.io.Serializable;
+
+public class Course implements Serializable{
+
+    private static final long serialVersionUID = 3596520749515205965L;
+
     private String courseCode;
     private String courseName;
     private int creditHours;

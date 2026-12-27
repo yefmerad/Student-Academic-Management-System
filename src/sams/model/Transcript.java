@@ -1,8 +1,11 @@
 package sams.model;
 
+import java.io.Serializable;
 import java.util.*;
 
-public class Transcript {
+public class Transcript implements Serializable{
+
+    private static final long serialVersionUID = 931798330824370894L;
 
     private Student student;
     private List<GradeRecord> gradeRecords;
@@ -32,6 +35,14 @@ public class Transcript {
         }
         if(!gradeRecord.getStudent().getUserId().equals(student.getUserId())){
             throw new IllegalArgumentException("Grade record belongs to another student");
+        }
+        for(GradeRecord existing : gradeRecords){
+            if(existing.getAssessment() != null
+                    && gradeRecord.getAssessment() != null
+                    && existing.getAssessment().getAssessmentId()
+                            .equalsIgnoreCase(gradeRecord.getAssessment().getAssessmentId())){
+                throw new IllegalArgumentException("Duplicate grade record for this assessment");
+            }
         }
         gradeRecords.add(gradeRecord);
     }
