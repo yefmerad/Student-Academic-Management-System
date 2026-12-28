@@ -1,6 +1,9 @@
 package sams.model;
 
 public class Administrator extends User {
+
+    private static final long serialVersionUID = -5880340632353809182L;
+
     private String email;
     private String phoneNumber;
 

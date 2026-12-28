@@ -1,20 +1,28 @@
-
 package sams.service;
 
-import sams.model.Student;
 import java.util.ArrayList;
+import java.util.List;
+
+import sams.model.Student;
+import sams.storage.DataStorage;
 
 public class StudentService {
 
-    private ArrayList<Student> students;
+    private List<Student> students;
 
     public StudentService() {
-        students = new ArrayList<>();
+        students = DataStorage.loadData("students.dat");
+
+        if (students == null) {
+            students = new ArrayList<>();
+        }
     }
 
-    // Add a student
-    public void addStudent(Student student) {
+    private void saveStudents() {
+        DataStorage.saveData(students, "students.dat");
+    }
 
+    public void addStudent(Student student) {
         if (student == null) {
             throw new IllegalArgumentException("Student cannot be null");
         }
@@ -24,24 +32,28 @@ public class StudentService {
         }
 
         for (Student existingStudent : students) {
-            if (existingStudent.getUserName()
-                    .equalsIgnoreCase(student.getUserName())) {
+            if (existingStudent != null
+                    && existingStudent.getUserName() != null
+                    && existingStudent.getUserName().equalsIgnoreCase(student.getUserName())) {
                 throw new IllegalArgumentException("Username already exists");
             }
         }
 
         students.add(student);
+        saveStudents();
     }
 
-    // Find student by ID
-    public Student getStudentById(String studentId) {
+    public List<Student> getAllStudents() {
+        return new ArrayList<>(students);
+    }
 
-        if (studentId == null) {
+    public Student getStudentById(String studentId) {
+        if (studentId == null || studentId.trim().isEmpty()) {
             return null;
         }
 
         for (Student student : students) {
-            if (student.getUserId().equalsIgnoreCase(studentId.trim())) {
+            if (student != null && student.getUserId().equalsIgnoreCase(studentId.trim())) {
                 return student;
             }
         }
@@ -49,73 +61,17 @@ public class StudentService {
         return null;
     }
 
-    // Get all students
-    public ArrayList<Student> getAllStudents() {
-        return new ArrayList<>(students);
-    }
-
-    // Update student information
-    public boolean updateStudent(String studentId, Student updatedStudent) {
-
-        if (studentId == null || updatedStudent == null) {
-            throw new IllegalArgumentException("Invalid student information");
-        }
-
-        Student existingStudent = getStudentById(studentId);
-
-        if (existingStudent == null) {
-            return false;
-        }
-
-        if (!existingStudent.getUserId()
-                .equalsIgnoreCase(updatedStudent.getUserId())) {
-            throw new IllegalArgumentException("Student ID cannot be changed");
-        }
-
-        for (Student student : students) {
-            if (student != existingStudent &&
-                    student.getUserName().equalsIgnoreCase(
-                            updatedStudent.getUserName())) {
-                throw new IllegalArgumentException("Username already exists");
-            }
-        }
-
-        existingStudent.setUserName(updatedStudent.getUserName());
-        existingStudent.setFullName(updatedStudent.getFullName());
-        existingStudent.setEmail(updatedStudent.getEmail());
-        existingStudent.setPhoneNumber(updatedStudent.getPhoneNumber());
-        existingStudent.setProgram(updatedStudent.getProgram());
-        existingStudent.setAcademicYear(updatedStudent.getAcademicYear());
-        existingStudent.setStatus(updatedStudent.getStatus());
-
-        return true;
-    }
-
-    // Delete student
-    public boolean deleteStudent(String studentId) {
-
-        Student student = getStudentById(studentId);
-
-        if (student == null) {
-            return false;
-        }
-
-        students.remove(student);
-        return true;
-    }
-
-    // Search students by name
-    public ArrayList<Student> searchByName(String name) {
-
-        ArrayList<Student> results = new ArrayList<>();
+    public List<Student> searchStudentByName(String name) {
+        List<Student> results = new ArrayList<>();
 
         if (name == null || name.trim().isEmpty()) {
             return results;
         }
 
+        String searchName = name.trim().toLowerCase();
+
         for (Student student : students) {
-            if (student.getFullName().toLowerCase()
-                    .contains(name.trim().toLowerCase())) {
+            if (student != null && student.getFullName().toLowerCase().contains(searchName)) {
                 results.add(student);
             }
         }
@@ -123,21 +79,63 @@ public class StudentService {
         return results;
     }
 
-    // Search students by program
-    public ArrayList<Student> searchByProgram(String program) {
-
-        ArrayList<Student> results = new ArrayList<>();
+    public List<Student> searchByProgram(String program) {
+        List<Student> results = new ArrayList<>();
 
         if (program == null || program.trim().isEmpty()) {
             return results;
         }
 
+        String searchProgram = program.trim();
+
         for (Student student : students) {
-            if (student.getProgram().equalsIgnoreCase(program.trim())) {
+            if (student != null
+                    && student.getProgram() != null
+                    && student.getProgram().equalsIgnoreCase(searchProgram)) {
                 results.add(student);
             }
         }
 
         return results;
+    }
+
+    public void updateStudent(Student updatedStudent) {
+        if (updatedStudent == null) {
+            throw new IllegalArgumentException("Student cannot be null");
+        }
+
+        for (int i = 0; i < students.size(); i++) {
+            Student existingStudent = students.get(i);
+
+            if (existingStudent != null
+                    && existingStudent.getUserId().equalsIgnoreCase(updatedStudent.getUserId())) {
+
+                for (Student other : students) {
+                    if (other != null
+                            && other != existingStudent
+                            && other.getUserName() != null
+                            && other.getUserName().equalsIgnoreCase(updatedStudent.getUserName())) {
+                        throw new IllegalArgumentException("Username already exists");
+                    }
+                }
+
+                students.set(i, updatedStudent);
+                saveStudents();
+                return;
+            }
+        }
+
+        throw new IllegalArgumentException("Student not found");
+    }
+
+    public void deleteStudent(String studentId) {
+        Student student = getStudentById(studentId);
+
+        if (student == null) {
+            throw new IllegalArgumentException("Student not found");
+        }
+
+        students.remove(student);
+        saveStudents();
     }
 }

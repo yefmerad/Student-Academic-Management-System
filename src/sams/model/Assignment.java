@@ -3,7 +3,9 @@ package sams.model;
 import java.time.LocalDate;
 
 public class Assignment extends Assessment {
-    
+
+    private static final long serialVersionUID = -3146647978429165477L;
+
     private String submissionFormat;
     private boolean lateSubmissionAllowed;
 

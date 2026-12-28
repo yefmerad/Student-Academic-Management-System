@@ -1,0 +1,50 @@
+/* Ocean Blue - professional blue */
+.root, .dialog-pane {
+    -fx-sams-bg: #EEF4FB;
+    -fx-sams-sidebar-bg: #0D355F;
+    -fx-sams-sidebar-text: #F1F7FE;
+    -fx-sams-sidebar-muted: #B8D1EA;
+    -fx-sams-sidebar-hover: #164272;
+    -fx-sams-sidebar-active-bg: #2B7DE9;
+    -fx-sams-sidebar-active-text: #FFFFFF;
+    -fx-sams-sidebar-border: #16406B;
+    -fx-sams-surface: #FFFFFF;
+    -fx-sams-surface-2: #F4F8FD;
+    -fx-sams-border: #D9E6F4;
+    -fx-sams-border-subtle: #E6EFF9;
+    -fx-sams-border-strong: #BFD4EA;
+    -fx-sams-text: #10243D;
+    -fx-sams-text-muted: #4C6785;
+    -fx-sams-text-faint: #7D93AC;
+    -fx-sams-accent: #1D6FD8;
+    -fx-sams-accent-solid: #1D6FD8;
+    -fx-sams-accent-hover: #155AB8;
+    -fx-sams-accent-pressed: #124C9C;
+    -fx-sams-accent-soft: #E2EEFC;
+    -fx-sams-accent-soft-strong: #9CC3F0;
+    -fx-sams-input-bg: #F7FAFE;
+    -fx-sams-hover: #EDF5FD;
+    -fx-sams-row-alt: #F5F9FE;
+    -fx-sams-scroll-thumb: #C4D6EA;
+    -fx-sams-success: #15803D;
+    -fx-sams-success-soft: #E3F5EA;
+    -fx-sams-success-solid: #16A34A;
+    -fx-sams-warning: #B45309;
+    -fx-sams-warning-soft: #FDF1DC;
+    -fx-sams-danger: #DC2626;
+    -fx-sams-danger-soft: #FDE8E8;
+    -fx-sams-danger-solid: #DC2626;
+    -fx-sams-danger-hover: #B91C1C;
+    -fx-sams-hero-start: #1A5EA8;
+    -fx-sams-hero-end: #0D355F;
+    -fx-sams-hero-text: #FFFFFF;
+    -fx-sams-hero-muted: #C8DDF3;
+}
+
+.card, .form-card, .stat-card, .table-view {
+    -fx-effect: dropshadow(gaussian, rgba(16, 36, 61, 0.10), 14, 0, 0, 4);
+}
+
+.login-card {
+    -fx-effect: dropshadow(gaussian, rgba(16, 36, 61, 0.16), 26, 0, 0, 8);
+}

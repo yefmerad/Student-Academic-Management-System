@@ -2,7 +2,9 @@ package sams.model;
 
 import java.time.LocalDate;
 
-public class Project extends Assessment{
+public class Project extends Assessment {
+
+    private static final long serialVersionUID = -5088440844584335457L;
 
     private String projectType;
     private int groupSize;
