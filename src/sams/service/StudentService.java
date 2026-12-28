@@ -23,15 +23,20 @@ public class StudentService {
     }
 
     public void addStudent(Student student) {
-
         if (student == null) {
-            throw new IllegalArgumentException(
-                    "Student cannot be null");
+            throw new IllegalArgumentException("Student cannot be null");
         }
 
         if (getStudentById(student.getUserId()) != null) {
-            throw new IllegalArgumentException(
-                    "Student ID already exists");
+            throw new IllegalArgumentException("Student ID already exists");
+        }
+
+        for (Student existingStudent : students) {
+            if (existingStudent != null
+                    && existingStudent.getUserName() != null
+                    && existingStudent.getUserName().equalsIgnoreCase(student.getUserName())) {
+                throw new IllegalArgumentException("Username already exists");
+            }
         }
 
         students.add(student);
@@ -43,16 +48,12 @@ public class StudentService {
     }
 
     public Student getStudentById(String studentId) {
-
         if (studentId == null || studentId.trim().isEmpty()) {
             return null;
         }
 
         for (Student student : students) {
-
-            if (student != null
-                    && student.getUserId().equalsIgnoreCase(
-                            studentId.trim())) {
+            if (student != null && student.getUserId().equalsIgnoreCase(studentId.trim())) {
                 return student;
             }
         }
@@ -61,7 +62,6 @@ public class StudentService {
     }
 
     public List<Student> searchStudentByName(String name) {
-
         List<Student> results = new ArrayList<>();
 
         if (name == null || name.trim().isEmpty()) {
@@ -71,10 +71,27 @@ public class StudentService {
         String searchName = name.trim().toLowerCase();
 
         for (Student student : students) {
+            if (student != null && student.getFullName().toLowerCase().contains(searchName)) {
+                results.add(student);
+            }
+        }
 
+        return results;
+    }
+
+    public List<Student> searchByProgram(String program) {
+        List<Student> results = new ArrayList<>();
+
+        if (program == null || program.trim().isEmpty()) {
+            return results;
+        }
+
+        String searchProgram = program.trim();
+
+        for (Student student : students) {
             if (student != null
-                    && student.getFullName().toLowerCase()
-                            .contains(searchName)) {
+                    && student.getProgram() != null
+                    && student.getProgram().equalsIgnoreCase(searchProgram)) {
                 results.add(student);
             }
         }
@@ -83,19 +100,24 @@ public class StudentService {
     }
 
     public void updateStudent(Student updatedStudent) {
-
         if (updatedStudent == null) {
-            throw new IllegalArgumentException(
-                    "Student cannot be null");
+            throw new IllegalArgumentException("Student cannot be null");
         }
 
         for (int i = 0; i < students.size(); i++) {
-
             Student existingStudent = students.get(i);
 
             if (existingStudent != null
-                    && existingStudent.getUserId().equalsIgnoreCase(
-                            updatedStudent.getUserId())) {
+                    && existingStudent.getUserId().equalsIgnoreCase(updatedStudent.getUserId())) {
+
+                for (Student other : students) {
+                    if (other != null
+                            && other != existingStudent
+                            && other.getUserName() != null
+                            && other.getUserName().equalsIgnoreCase(updatedStudent.getUserName())) {
+                        throw new IllegalArgumentException("Username already exists");
+                    }
+                }
 
                 students.set(i, updatedStudent);
                 saveStudents();
@@ -103,17 +125,14 @@ public class StudentService {
             }
         }
 
-        throw new IllegalArgumentException(
-                "Student not found");
+        throw new IllegalArgumentException("Student not found");
     }
 
     public void deleteStudent(String studentId) {
-
         Student student = getStudentById(studentId);
 
         if (student == null) {
-            throw new IllegalArgumentException(
-                    "Student not found");
+            throw new IllegalArgumentException("Student not found");
         }
 
         students.remove(student);
