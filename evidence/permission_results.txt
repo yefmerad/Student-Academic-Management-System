@@ -1,0 +1,37 @@
+==============================================================================
+ACCESS CONTROL EVIDENCE - least-privilege roles
+Run at 2026-12-22T20:05:03.346+00:00 (UTC)
+==============================================================================
+
+-- emp_analyst --
+[ALLOWED ] SELECT count(*) FROM source_observations -> allowed, 1 row(s) returned
+[ALLOWED ] SELECT * FROM report_group3_monthly(2025) -> allowed, 12 row(s) returned
+[ALLOWED ] SELECT * FROM v_open_review_queue -> allowed, 0 row(s) returned
+[DENIED  ] INSERT into review_cases -> SQLSTATE 42501: permission denied for table review_cases
+[DENIED  ] UPDATE review_cases -> SQLSTATE 42501: permission denied for table review_cases
+[DENIED  ] call open_review_case(...) -> SQLSTATE 42501: permission denied for function open_review_case
+[DENIED  ] call resolve_review_case(...) -> SQLSTATE 42501: permission denied for function resolve_review_case
+[DENIED  ] UPDATE source_observations -> SQLSTATE 42501: permission denied for table source_observations
+[DENIED  ] SELECT refresh_monthly_summary() -> SQLSTATE 42501: permission denied for function refresh_monthly_summary
+
+-- emp_reviewer --
+[ALLOWED ] open_review_case -> created=True case_id=1
+[ALLOWED ] SELECT * FROM v_open_review_queue -> allowed, 1 row(s) returned
+[ALLOWED ] resolve_review_case -> status=RESOLVED decision=Follow up audit_id=1
+[DENIED  ] UPDATE source_observations -> SQLSTATE 42501: permission denied for table source_observations
+[DENIED  ] DELETE FROM source_observations -> SQLSTATE 42501: permission denied for table source_observations
+[DENIED  ] UPDATE review_audit -> SQLSTATE 42501: permission denied for table review_audit
+[DENIED  ] DELETE FROM review_audit -> SQLSTATE 42501: permission denied for table review_audit
+[DENIED  ] INSERT into review_audit -> SQLSTATE 42501: permission denied for table review_audit
+[DENIED  ] direct INSERT into review_cases -> SQLSTATE 42501: permission denied for table review_cases
+[DENIED  ] direct UPDATE review_cases -> SQLSTATE 42501: permission denied for table review_cases
+
+-- emp_importer --
+[ALLOWED ] SELECT count(*) FROM markets -> allowed, 1 row(s) returned
+[ALLOWED ] INSERT synthetic test observation + refresh materialized view -> allowed, rowcount 1
+[ALLOWED ] SELECT refresh_monthly_summary() -> allowed, 1 row(s) returned
+[DENIED  ] SELECT * FROM review_cases -> SQLSTATE 42501: permission denied for table review_cases
+[DENIED  ] INSERT into review_cases -> SQLSTATE 42501: permission denied for table review_cases
+[DENIED  ] call open_review_case(...) -> SQLSTATE 42501: permission denied for function open_review_case
+[DENIED  ] DELETE FROM source_observations -> SQLSTATE 42501: permission denied for table source_observations
+[DENIED  ] UPDATE source_observations -> SQLSTATE 42501: permission denied for table source_observations

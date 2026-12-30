@@ -1,0 +1,23 @@
+==============================================================================
+CONCURRENCY EVIDENCE - two sessions resolve the same review case
+Run at 2026-12-22T20:05:03.868+00:00 (UTC)
+==============================================================================
+
+Open case created: case_id=1, observation_id=66130 (record_origin='test'), status=OPEN, priority=high
+Both sessions use role emp_reviewer, default isolation READ COMMITTED, function resolve_review_case() (SELECT ... FOR UPDATE).
+
+Session A: resolve_review_case(Keep) returned at 2026-12-22T20:05:03.879+00:00; row lock held, commit delayed 1.0 s
+Session A: COMMIT at 2026-12-22T20:05:04.883+00:00
+Session B: call started at 2026-12-22T20:05:04.884+00:00, waited 0.696 s on the row lock, then rejected at 2026-12-22T20:05:04.884+00:00
+Session B: SQLSTATE 55000 -> Review case 1 is already resolved (decision: Keep, resolved by reviewer_a at 2026-12-22 23:05:03.876753+03)
+
+Session A succeeded: True | Session B succeeded: False
+Session B blocked for 0.696 s (it waited for Session A to commit)
+Final review_cases row: {'case_id': 1, 'status': 'RESOLVED', 'decision': 'Keep', 'resolved_by': 'reviewer_a', 'resolved_at': datetime.datetime(2026, 12, 22, 23, 5, 3, 876753, tzinfo=zoneinfo.ZoneInfo(key='Africa/Addis_Ababa'))}
+Audit records for case 1: 1
+  {'audit_id': 1, 'case_id': 1, 'reviewer': 'reviewer_a', 'decision': 'Keep', 'resolution_reason': 'Session A resolution', 'audited_at': datetime.datetime(2026, 12, 22, 23, 5, 3, 876753, tzinfo=zoneinfo.ZoneInfo(key='Africa/Addis_Ababa'))}
+History events: [('OPENED', 'reviewer_open', None), ('RESOLVED', 'reviewer_a', 'Keep')]
+
+Why: resolve_review_case() locks the case row with SELECT ... FOR UPDATE and rejects a case whose
+status is no longer OPEN. In READ COMMITTED, Session B waits on the row lock; after Session A
+commits, Session B reads the committed RESOLVED row and is rejected with SQLSTATE 55000.
